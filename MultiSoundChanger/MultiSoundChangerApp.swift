@@ -637,7 +637,7 @@ private struct SpeakerTestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(preferences.text("First, set the volume so you can hear the test tone clearly. Stop any other audio and wait 10–15 seconds. Then click Play Test Sound, or click or drag the volume slider and release it. Play the tone again right away and listen for a clipped or missing first tone."))
+            Text(preferences.text("Set the volume so you can hear the test tone clearly. Stop any other audio and wait 10–15 seconds. Click Play Test Sound, or click or drag the volume slider and release it. Then play the tone again right away.\n\nThis test checks whether your speakers cut off the start of audio after a period of silence. Compare the two plays and listen for whether the first tone is cut short at the beginning or missing entirely."))
                 .fixedSize(horizontal: false, vertical: true)
             Divider()
             if let output = model.currentOutput {
@@ -663,7 +663,7 @@ private struct SpeakerTestView: View {
             }
         }
         .padding(20)
-        .frame(width: 460, height: 320, alignment: .topLeading)
+        .frame(width: 460, height: 390, alignment: .topLeading)
         .onReceive(updates) { _ in
             if SpeakerTestWindow.shared.isVisible { model.refresh() }
         }

@@ -124,7 +124,7 @@ final class AppPreferences: ObservableObject {
         "Test Speakers": "测试扬声器",
         "Play Test Sound": "播放测试音",
         "Select an output with adjustable volume from the menu.": "请在菜单中选择可调节音量的输出设备。",
-        "First, set the volume so you can hear the test tone clearly. Stop any other audio and wait 10–15 seconds. Then click Play Test Sound, or click or drag the volume slider and release it. Play the tone again right away and listen for a clipped or missing first tone.": "先把音量调到能清楚听见测试音的程度。停止播放其他声音，等 10–15 秒，然后点击「播放测试音」，或点击、拖动音量滑块再松开。紧接着再播放一次，比较第一声是否缺了开头，或完全没响。",
+        "Set the volume so you can hear the test tone clearly. Stop any other audio and wait 10–15 seconds. Click Play Test Sound, or click or drag the volume slider and release it. Then play the tone again right away.\n\nThis test checks whether your speakers cut off the start of audio after a period of silence. Compare the two plays and listen for whether the first tone is cut short at the beginning or missing entirely.": "先把音量调到能清楚听见测试音的程度。停止播放其他声音，等 10–15 秒。点击「播放测试音」，或点击或拖动音量滑块后松开。紧接着再播放一次。\n\n这个测试用来检查扬声器在静默后是否会吞掉声音的开头。比较两次播放，听听第一声是否缺了开头，或者完全没响。",
         "Play Feedback Sound When Adjusting Volume": "调节音量时播放反馈音",
         "Settings": "设置",
         "General": "通用",

@@ -32,6 +32,22 @@ enum AppLanguage: String, CaseIterable {
     }
 }
 
+enum MenuBarIconStyle: String, CaseIterable {
+    case badge = "A"
+    case speakerAndM = "B"
+    case system = "C"
+    case cutoutM = "H"
+
+    var title: String {
+        switch self {
+        case .badge: "Cutout Badge"
+        case .speakerAndM: "Speaker and M"
+        case .system: "System Style"
+        case .cutoutM: "Speaker with Cutout M"
+        }
+    }
+}
+
 enum VolumeFeedbackPosition: String, CaseIterable {
     case center, lowerCenter, bottom
 
@@ -59,14 +75,36 @@ final class AppPreferences: ObservableObject {
         didSet { UserDefaults.standard.set(language.rawValue, forKey: "appLanguage") }
     }
 
+    @Published var menuBarIconStyle: MenuBarIconStyle {
+        didSet { UserDefaults.standard.set(menuBarIconStyle.rawValue, forKey: "menuBarIconStyle") }
+    }
+
     @Published var volumeFeedbackPosition: VolumeFeedbackPosition {
         didSet { UserDefaults.standard.set(volumeFeedbackPosition.rawValue, forKey: "volumeFeedbackPosition") }
     }
 
+    @Published var showsVolumeAdjustmentPopup: Bool {
+        didSet {
+            UserDefaults.standard.set(showsVolumeAdjustmentPopup, forKey: "showVolumeFeedback")
+            if !showsVolumeAdjustmentPopup { VolumeFeedbackWindow.shared.hide() }
+        }
+    }
+
+    @Published var playsVolumeAdjustmentSound: Bool {
+        didSet {
+            UserDefaults.standard.set(playsVolumeAdjustmentSound, forKey: "playsVolumeAdjustmentSound")
+            if !playsVolumeAdjustmentSound { VolumeAdjustmentSound.shared.stop() }
+        }
+    }
+
     private init() {
         let defaults = UserDefaults.standard
+        showsVolumeAdjustmentPopup = defaults.object(forKey: "showVolumeFeedback") as? Bool ?? true
+        playsVolumeAdjustmentSound = defaults.object(forKey: "playsVolumeAdjustmentSound") as? Bool ?? true
         appearance = defaults.string(forKey: "appAppearance").flatMap(AppAppearance.init(rawValue:)) ?? .system
         language = defaults.string(forKey: "appLanguage").flatMap(AppLanguage.init(rawValue:)) ?? .system
+        menuBarIconStyle = defaults.string(forKey: "menuBarIconStyle")
+            .flatMap(MenuBarIconStyle.init(rawValue:)) ?? .cutoutM
         volumeFeedbackPosition = defaults.string(forKey: "volumeFeedbackPosition")
             .flatMap(VolumeFeedbackPosition.init(rawValue:)) ?? .lowerCenter
     }
@@ -82,6 +120,12 @@ final class AppPreferences: ObservableObject {
     }
 
     private static let chinese = [
+        "Test Speakers…": "测试扬声器…",
+        "Test Speakers": "测试扬声器",
+        "Play Test Sound": "播放测试音",
+        "Select an output with adjustable volume from the menu.": "请在菜单中选择可调节音量的输出设备。",
+        "First, set the volume so you can hear the test tone clearly. Stop any other audio and wait 10–15 seconds. Then click Play Test Sound, or click or drag the volume slider and release it. Play the tone again right away and listen for a clipped or missing first tone.": "先把音量调到能清楚听见测试音的程度。停止播放其他声音，等 10–15 秒，然后点击「播放测试音」，或点击、拖动音量滑块再松开。紧接着再播放一次，比较第一声是否缺了开头，或完全没响。",
+        "Play Feedback Sound When Adjusting Volume": "调节音量时播放反馈音",
         "Settings": "设置",
         "General": "通用",
         "About": "关于",
@@ -95,6 +139,11 @@ final class AppPreferences: ObservableObject {
         "Copied": "已复制",
         "Appearance": "外观",
         "Language": "语言",
+        "Menu Bar Icon": "菜单栏图标",
+        "Cutout Badge": "镂空徽标",
+        "Speaker and M": "喇叭和 M",
+        "System Style": "系统风格",
+        "Speaker with Cutout M": "镂空 M 喇叭",
         "System": "跟随系统",
         "Light": "浅色",
         "Dark": "深色",
@@ -131,8 +180,8 @@ final class AppPreferences: ObservableObject {
         "Clear shortcut": "清除快捷键",
         "Clear %@ shortcut": "清除「%@」快捷键",
         "Step: %d percentage points": "步长：%d 个百分点",
-        "Show volume feedback": "显示音量提示",
-        "Feedback Position": "提示位置",
+        "Show Volume Adjustment Pop-up": "显示音量调节弹窗",
+        "Pop-up Position": "弹窗位置",
         "Center": "屏幕中央",
         "Lower Center": "中央偏下",
         "Bottom": "屏幕底部",

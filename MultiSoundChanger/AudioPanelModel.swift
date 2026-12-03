@@ -17,6 +17,17 @@ final class AudioPanelModel: ObservableObject {
     }
     @Published private var inputID: AudioDeviceID?
 
+    func previewVolume(of device: AudioDevice, forSpeakerTest: Bool = false) {
+        guard (forSpeakerTest || AppPreferences.shared.playsVolumeAdjustmentSound),
+              let currentOutput,
+              let level = CoreAudioDevices.volume(of: device), level > 0,
+              (try? CoreAudioDevices.verifyRoute(of: device, through: currentOutput)) != nil else {
+            VolumeAdjustmentSound.shared.stop()
+            return
+        }
+        _ = VolumeAdjustmentSound.shared.play(on: device, through: currentOutput, forSpeakerTest: forSpeakerTest)
+    }
+
     func refresh() {
         let devices = CoreAudioDevices.connected().sorted {
             let nameOrder = $0.name.localizedStandardCompare($1.name)
@@ -33,6 +44,8 @@ final class AudioPanelModel: ObservableObject {
         let volumes = Dictionary(uniqueKeysWithValues: volumeDevices.compactMap { device in
             CoreAudioDevices.volume(of: device).map { (device.id, $0) }
         })
+
+        VolumeAdjustmentSound.shared.validate(output: currentOutput, members: volumeDevices)
 
         if self.inputID != inputID { self.inputID = inputID }
         if self.inputs != inputs { self.inputs = inputs }

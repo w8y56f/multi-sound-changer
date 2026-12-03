@@ -174,12 +174,16 @@ enum CoreAudioDevices {
         volumeControls(for: device)?.map { Double($0.value) }.max()
     }
 
-    static func setVolume(_ value: Double, of device: AudioDevice, routedThrough output: AudioDevice) throws {
+    static func verifyRoute(of device: AudioDevice, through output: AudioDevice) throws {
         try verifyIdentity(output)
         try verifyIdentity(device)
         guard defaultDevice(.output) == output.id,
               output.isAggregate ? memberUIDs(of: output).contains(device.uid) : output.id == device.id
         else { throw CoreAudioFailure(status: kAudioHardwareBadDeviceError) }
+    }
+
+    static func setVolume(_ value: Double, of device: AudioDevice, routedThrough output: AudioDevice) throws {
+        try verifyRoute(of: device, through: output)
         guard value.isFinite, let controls = volumeControls(for: device),
               let loudest = controls.map(\.value).max() else {
             throw CoreAudioFailure(status: kAudioHardwareUnsupportedOperationError)

@@ -1,4 +1,6 @@
 import AppKit
+import AVFoundation
+import CoreAudio
 import SwiftUI
 
 struct VolumeFeedback {
@@ -145,5 +147,98 @@ private struct FeedbackView: View {
         }
         .frame(height: 10)
         .accessibilityHidden(true)
+    }
+}
+
+@MainActor
+final class VolumeAdjustmentSound {
+    static let shared = VolumeAdjustmentSound()
+
+    private var playback: (engine: AVAudioEngine, player: AVAudioPlayerNode, output: AudioDevice, device: AudioDevice)?
+
+    private var idleStop: Task<Void, Never>?
+
+    func stop() {
+        idleStop?.cancel()
+        idleStop = nil
+        playback?.engine.stop()
+        playback = nil
+    }
+
+    func validate(output: AudioDevice?, members: [AudioDevice]) {
+        guard let playback else { return }
+        if playback.output != output || !members.contains(playback.device) { stop() }
+    }
+
+    private let tone: AVAudioPCMBuffer? = {
+        guard let format = AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1),
+              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4_800),
+              let samples = buffer.floatChannelData?[0] else { return nil }
+
+        buffer.frameLength = buffer.frameCapacity
+        for frame in 0..<Int(buffer.frameLength) {
+            let time = Double(frame) / format.sampleRate
+            let edge = min(time, Double(Int(buffer.frameLength) - 1 - frame) / format.sampleRate)
+            let envelope = 0.5 - 0.5 * cos(.pi * min(edge / 0.015, 1))
+            samples[frame] = Float(0.12 * envelope * sin(2 * .pi * 660 * time))
+        }
+
+        return buffer
+    }()
+
+    func play(on device: AudioDevice, through output: AudioDevice, forSpeakerTest: Bool = false) -> Bool {
+        guard let tone, !device.isBlackHole, !device.isAggregate else { return false }
+        var coldStart = false
+        if playback?.device != device || playback?.output != output || playback?.engine.isRunning != true {
+            stop()
+            guard prepare(device: device, output: output, format: tone.format) else { return false }
+            coldStart = true
+        }
+        guard let playback, let unit = playback.engine.outputNode.audioUnit else { return false }
+        var actual = kAudioObjectUnknown
+        var size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        guard AudioUnitGetProperty(unit, kAudioOutputUnitProperty_CurrentDevice, kAudioUnitScope_Global,
+                                   0, &actual, &size) == noErr, actual == device.id else {
+            stop()
+            return false
+        }
+
+        let player = playback.player
+        player.stop()
+        player.scheduleBuffer(tone)
+        if !forSpeakerTest && coldStart && device.transport == kAudioDeviceTransportTypeUSB {
+            // Give an idle USB speaker time to wake before the short tone starts.
+            player.play(at: AVAudioTime(hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: 0.15)))
+        } else {
+            player.play()
+        }
+        idleStop?.cancel()
+        idleStop = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(3)) } catch { return }
+            self?.stop()
+        }
+        return true
+    }
+
+    private func prepare(device: AudioDevice, output: AudioDevice, format: AVAudioFormat) -> Bool {
+        let engine = AVAudioEngine()
+        let node = engine.outputNode
+        guard let unit = node.audioUnit else { return false }
+        let property = kAudioOutputUnitProperty_CurrentDevice
+        var deviceID = device.id
+        let size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        guard AudioUnitSetProperty(unit, property, kAudioUnitScope_Global, 0, &deviceID, size) == noErr else { return false }
+
+        let player = AVAudioPlayerNode()
+        engine.attach(player)
+        engine.connect(player, to: engine.mainMixerNode, format: format)
+        do {
+            try engine.start()
+        } catch {
+            return false
+        }
+
+        playback = (engine, player, output, device)
+        return true
     }
 }

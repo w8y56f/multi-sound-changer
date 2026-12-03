@@ -90,12 +90,6 @@ final class VolumeShortcutController: ObservableObject {
     @Published var step: Int {
         didSet { UserDefaults.standard.set(step, forKey: "volumeStep") }
     }
-    @Published var showFeedback: Bool {
-        didSet {
-            UserDefaults.standard.set(showFeedback, forKey: "showVolumeFeedback")
-            if !showFeedback { VolumeFeedbackWindow.shared.hide() }
-        }
-    }
     private var hotKeys: [VolumeShortcutSlot: EventHotKeyRef] = [:]
     private var handler: EventHandlerRef?
     private var monitor: Any?
@@ -104,7 +98,6 @@ final class VolumeShortcutController: ObservableObject {
     private init() {
         let savedStep = UserDefaults.standard.integer(forKey: "volumeStep")
         step = (1...20).contains(savedStep) ? savedStep : 5
-        showFeedback = UserDefaults.standard.object(forKey: "showVolumeFeedback") as? Bool ?? true
         var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         let status = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
             guard let event, let context else { return OSStatus(eventNotHandledErr) }
@@ -208,7 +201,7 @@ final class VolumeShortcutController: ObservableObject {
             return
         }
         let feedback = audio.adjustLinkedVolume(by: Double(step) / 100 * action.direction)
-        if showFeedback { VolumeFeedbackWindow.shared.show(feedback) }
+        if AppPreferences.shared.showsVolumeAdjustmentPopup { VolumeFeedbackWindow.shared.show(feedback) }
     }
 }
 
@@ -245,16 +238,6 @@ struct VolumeShortcutSettings: View {
                 }
             }
             Stepper(preferences.text("Step: %d percentage points", controller.step), value: $controller.step, in: 1...20)
-            Toggle(preferences.text("Show volume feedback"), isOn: $controller.showFeedback)
-            Picker(preferences.text("Feedback Position"), selection: $preferences.volumeFeedbackPosition) {
-                ForEach(VolumeFeedbackPosition.allCases, id: \.self) { position in
-                    Text(preferences.text(position.label)).tag(position)
-                }
-            }
-            .disabled(!controller.showFeedback)
-            .onChange(of: preferences.volumeFeedbackPosition) { position in
-                VolumeFeedbackWindow.shared.reposition(to: position)
-            }
             Text(preferences.text("Follows the current output. Skips BlackHole and unsupported devices. Keeps volume differences; stops the whole group at either limit."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if controller.recording != nil {

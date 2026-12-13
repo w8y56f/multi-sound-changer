@@ -18,11 +18,19 @@ Requires macOS 13 or later and Xcode. Open `MultiSoundChanger.xcodeproj`, select
 
 To check your setup in OBS, play a steady audio source and watch the BlackHole meter while moving the speaker slider.
 
-Current version **1.0.0**. Powered by Stone Wang.
+Current version **1.1.0**. Powered by Stone Wang.
+
+## In-app updates
+
+Choose **Check for Updates…** in the menu bar panel or **Check Now** in **Settings → About**. Automatic checks are on by default and can be changed in About. When an update is available, review the notes before downloading and installing it. If you use 1.0.0 or earlier, quit the old app and replace it in Applications with 1.1.0 from GitHub Releases. Your settings carry over.
+
+[GitHub Releases](https://github.com/w8y56f/multi-sound-changer/releases)
 
 ## Package
 
 Run `bash scripts/package-dmg.sh` from the project root. It creates `build/MultiSoundChanger-<version>-universal.dmg` with Apple Silicon and Intel slices.
+
+See the [release guide](docs/releases.md) for signing, publishing the appcast, and local testing.
 
 From the project root, run `bash scripts/build-release.sh` to build Release, then run `open "build/Build/Products/Release/Multi Sound Changer.app"`. DMG packaging uses the same Release app.
 

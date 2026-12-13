@@ -4,5 +4,19 @@
 <dict>
     <key>CFBundleIconFile</key>
     <string>AppIcon.icns</string>
+    <key>SUFeedURL</key>
+    <string>$(UPDATE_FEED_URL)</string>
+    <key>SUPublicEDKey</key>
+    <string>$(UPDATE_PUBLIC_KEY)</string>
+    <key>SURequireSignedFeed</key>
+    <true/>
+    <key>SUVerifyUpdateBeforeExtraction</key>
+    <true/>
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
+    <key>SUScheduledCheckInterval</key>
+    <integer>86400</integer>
+    <key>SUAllowsAutomaticUpdates</key>
+    <false/>
 </dict>
 </plist>

@@ -20,6 +20,7 @@ final class ShortcutAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppPreferences.shared.applyAppearance()
         _ = VolumeShortcutController.shared
+        AppUpdates.shared.start()
     }
 }
 
@@ -275,6 +276,9 @@ private struct AudioPanel: View {
                 footerButton("Settings…") {
                     SettingsWindow.shared.show()
                 }
+                footerButton("Check for Updates…") {
+                    AppUpdates.shared.check()
+                }
                 footerButton("About") {
                     SettingsWindow.shared.show(.about)
                 }
@@ -296,6 +300,7 @@ private struct AudioPanel: View {
                 .padding(.vertical, 6)
         }
         .buttonStyle(PanelButtonStyle())
+        .accessibilityLabel(preferences.text(title))
     }
 
     private func confirmQuit() {
@@ -693,6 +698,7 @@ private struct SpeakerTestView: View {
 }
 
 private struct SettingsView: View {
+    @ObservedObject private var updates = AppUpdates.shared
     @ObservedObject private var preferences = AppPreferences.shared
     @ObservedObject var model: SettingsModel
 
@@ -791,6 +797,13 @@ private struct SettingsView: View {
                 .font(.title2.weight(.semibold))
             Text(preferences.text("Version %@ (%@)", AppVersion.number, AppVersion.revision))
                 .textSelection(.enabled)
+            Divider()
+            Toggle(preferences.text("Automatically Check for Updates"), isOn: Binding(
+                get: { updates.automaticallyChecks },
+                set: { updates.setAutomaticallyChecks($0) }
+            ))
+            .disabled(!updates.isAvailable)
+            Button(preferences.text("Check Now")) { updates.check() }
             Text(preferences.text("Powered by Stone Wang"))
                 .foregroundStyle(.secondary)
         }

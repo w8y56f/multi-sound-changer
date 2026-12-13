@@ -4,6 +4,12 @@
     classes = {};
     objectVersion = 56;
     objects = {
+        A30000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
+        A30000000000000000000002 = {isa = PBXBuildFile; fileRef = A30000000000000000000001; };
+        A30000000000000000000003 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/sparkle-project/Sparkle"; requirement = {kind = exactVersion; version = 2.10.1; }; };
+        A30000000000000000000004 = {isa = XCSwiftPackageProductDependency; package = A30000000000000000000003; productName = Sparkle; };
+        A30000000000000000000005 = {isa = PBXBuildFile; productRef = A30000000000000000000004; };
+        A30000000000000000000006 = {isa = PBXFrameworksBuildPhase; files = (A30000000000000000000005); };
         A20000000000000000000007 = {isa = PBXBuildFile; fileRef = A20000000000000000000008; };
         A20000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
         A20000000000000000000003 = {isa = PBXBuildFile; fileRef = A20000000000000000000006; };
@@ -28,7 +34,7 @@
         };
         A10000000000000000000009 = {
             isa = PBXGroup;
-            children = (A20000000000000000000008, A20000000000000000000004, A20000000000000000000006, A20000000000000000000005, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000017);
+            children = (A30000000000000000000001, A20000000000000000000008, A20000000000000000000004, A20000000000000000000006, A20000000000000000000005, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000017);
             path = MultiSoundChanger;
             sourceTree = "<group>";
         };
@@ -40,7 +46,7 @@
         };
         A1000000000000000000000B = {
             isa = PBXSourcesBuildPhase;
-            files = (A20000000000000000000007, A20000000000000000000001, A20000000000000000000003, A20000000000000000000002, A10000000000000000000001, A10000000000000000000002, A10000000000000000000003);
+            files = (A30000000000000000000002, A20000000000000000000007, A20000000000000000000001, A20000000000000000000003, A20000000000000000000002, A10000000000000000000001, A10000000000000000000002, A10000000000000000000003);
         };
         A10000000000000000000018 = {
             isa = PBXResourcesBuildPhase;
@@ -57,10 +63,11 @@
         A1000000000000000000000C = {
             isa = PBXNativeTarget;
             buildConfigurationList = A10000000000000000000010;
-            buildPhases = (A1000000000000000000000B, A10000000000000000000018, A10000000000000000000015);
+            buildPhases = (A1000000000000000000000B, A30000000000000000000006, A10000000000000000000018, A10000000000000000000015);
             buildRules = ();
             dependencies = ();
             name = MultiSoundChanger;
+            packageProductDependencies = (A30000000000000000000004);
             productName = "Multi Sound Changer";
             productReference = A10000000000000000000007;
             productType = "com.apple.product-type.application";
@@ -74,6 +81,7 @@
             mainGroup = A10000000000000000000008;
             productRefGroup = A1000000000000000000000A;
             projectDirPath = "";
+            packageReferences = (A30000000000000000000003);
             targets = (A1000000000000000000000C);
         };
         A1000000000000000000000F = {
@@ -112,13 +120,16 @@
             isa = XCBuildConfiguration;
             buildSettings = {
                 CODE_SIGN_IDENTITY = "-";
-                CURRENT_PROJECT_VERSION = 1;
+                CURRENT_PROJECT_VERSION = 2;
                 GENERATE_INFOPLIST_FILE = YES;
                 INFOPLIST_FILE = MultiSoundChanger/Info.plist;
                 INFOPLIST_KEY_LSUIElement = YES;
-                MARKETING_VERSION = 1.0.0;
-                PRODUCT_BUNDLE_IDENTIFIER = com.stone.multisoundchanger;
-                PRODUCT_NAME = "Multi Sound Changer";
+                MARKETING_VERSION = 1.1.0;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = com.stone.multisoundchanger.debug;
+                UPDATE_FEED_URL = "http://127.0.0.1:8765/appcast.xml";
+                UPDATE_PUBLIC_KEY = "F+69KY0VVKL5YCWI/L+N9nSavqbNWuM+WjiE1Q+c7WA=";
+                PRODUCT_NAME = "Multi Sound Changer Debug";
                 SWIFT_VERSION = 5.0;
             };
             name = Debug;
@@ -127,12 +138,15 @@
             isa = XCBuildConfiguration;
             buildSettings = {
                 CODE_SIGN_IDENTITY = "-";
-                CURRENT_PROJECT_VERSION = 1;
+                CURRENT_PROJECT_VERSION = 2;
                 GENERATE_INFOPLIST_FILE = YES;
                 INFOPLIST_FILE = MultiSoundChanger/Info.plist;
                 INFOPLIST_KEY_LSUIElement = YES;
-                MARKETING_VERSION = 1.0.0;
+                MARKETING_VERSION = 1.1.0;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.stone.multisoundchanger;
+                UPDATE_FEED_URL = "https://raw.githubusercontent.com/w8y56f/multi-sound-changer/appcast/appcast.xml";
+                UPDATE_PUBLIC_KEY = "vjGep7c/0qcIA+Yynb4FRITlCQnvusatdzyExcRuUGY=";
                 PRODUCT_NAME = "Multi Sound Changer";
                 SWIFT_VERSION = 5.0;
             };

@@ -18,11 +18,19 @@ Multi Sound Changer 是一款 macOS 菜单栏工具。它可以切换系统默�
 
 使用 OBS 时，可以播放一段固定音频，拖动扬声器滑块，同时观察 OBS 中 BlackHole 的电平。
 
-当前版本 **1.0.0**。Powered by Stone Wang.
+当前版本 **1.1.0**。Powered by Stone Wang.
+
+## 应用内更新
+
+在菜单栏面板点 **检查更新…**，也可以在 **设置 → 关于** 点 **立即检查**。自动检查默认开启，可在「关于」随时更改。发现新版后，可先查看更新说明，再下载并安装。使用 1.0.0 或更早版本的用户，请先退出旧版，从 GitHub Releases 下载 1.1.0，覆盖「应用程序」里的旧版。原有设置会保留。
+
+[GitHub Releases](https://github.com/w8y56f/multi-sound-changer/releases)
 
 ## 打包
 
 在项目目录运行 `bash scripts/package-dmg.sh`。脚本生成 `build/MultiSoundChanger-<版本>-universal.dmg`，包含 Apple Silicon 和 Intel 两种架构。
+
+发布签名、更新源及本地验收步骤见[发布指南](docs/releases.md)。
 
 在项目根目录运行 `bash scripts/build-release.sh` 构建 Release，之后用 `open "build/Build/Products/Release/Multi Sound Changer.app"` 启动。DMG 打包也使用同一份 Release 应用。
 

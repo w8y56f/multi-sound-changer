@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Multi Sound Changer</title>
+    <link>https://raw.githubusercontent.com/w8y56f/multi-sound-changer/appcast/appcast.xml</link>
+    <item>
+      <title>Multi Sound Changer 1.1.0</title>
+      <link>https://github.com/w8y56f/multi-sound-changer/releases/tag/v1.1.0</link>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="plain-text">新增应用内更新。点击菜单栏面板中的「检查更新…」，或在「设置 → 关于」中选择「立即检查」。自动检查默认开启，每 24 小时由 Sparkle 调度，可在「关于」中关闭或重新开启。
+新版提示显示更新说明，支持稍后处理或跳过此版本。下载通过签名验证后，在应用内选择「安装并重启」即可完成更新。
+从 1.0.0 或更早版本升级时，请先退出旧版，把 DMG 中的应用拖到「应用程序」并替换旧版。原有设置会保留。
+支持 macOS 13 及以上版本，包含 Apple Silicon 和 Intel 两种架构。应用采用 ad hoc 签名，未经过 Apple 公证。应用内更新使用 Sparkle Ed25519 验证清单和安装包。
+
+Adds in-app updates. Check from the menu bar panel or Settings → About. Sparkle schedules automatic checks every 24 hours. You can change the preference in About.
+Update offers show release notes and support Later and Skip This Version. After the download is verified, choose Install and Relaunch.
+If you use 1.0.0 or earlier, quit the old app and replace it in Applications using this DMG. Your settings carry over.
+Requires macOS 13 or later. The universal app includes Apple Silicon and Intel slices. The app is ad hoc signed and has not been notarized by Apple. Sparkle uses Ed25519 to verify the update feed and DMG.</description>
+      <pubDate>Sun, 13 Dec 2026 03:57:52 +0000</pubDate>
+      <enclosure url="https://github.com/w8y56f/multi-sound-changer/releases/download/v1.1.0/MultiSoundChanger-1.1.0-universal.dmg" length="1948497" type="application/octet-stream" sparkle:edSignature="HL+NLGrENIAYL8iDgb1Rc7uGQ69LEUxeaJ/7+X7CeVQE1RoyC+TzwBm/70ClKkd/6fcqCsi0MuxQbYneb1ARCw=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: 8RHrFfGmTewzQRdV5T1pDgWoPjShFb27B1kRgt4j5ufuR7YM5rnWD5UEmAZRTQXPpfI7V4EUNq+oYAyjIMt7BA==
+length: 2685
+-->

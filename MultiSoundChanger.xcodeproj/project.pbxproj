@@ -120,11 +120,11 @@
             isa = XCBuildConfiguration;
             buildSettings = {
                 CODE_SIGN_IDENTITY = "-";
-                CURRENT_PROJECT_VERSION = 2;
+                CURRENT_PROJECT_VERSION = 3;
                 GENERATE_INFOPLIST_FILE = YES;
                 INFOPLIST_FILE = MultiSoundChanger/Info.plist;
                 INFOPLIST_KEY_LSUIElement = YES;
-                MARKETING_VERSION = 1.1.0;
+                MARKETING_VERSION = 1.1.1;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.stone.multisoundchanger.debug;
                 UPDATE_FEED_URL = "http://127.0.0.1:8765/appcast.xml";
@@ -138,11 +138,11 @@
             isa = XCBuildConfiguration;
             buildSettings = {
                 CODE_SIGN_IDENTITY = "-";
-                CURRENT_PROJECT_VERSION = 2;
+                CURRENT_PROJECT_VERSION = 3;
                 GENERATE_INFOPLIST_FILE = YES;
                 INFOPLIST_FILE = MultiSoundChanger/Info.plist;
                 INFOPLIST_KEY_LSUIElement = YES;
-                MARKETING_VERSION = 1.1.0;
+                MARKETING_VERSION = 1.1.1;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.stone.multisoundchanger;
                 UPDATE_FEED_URL = "https://raw.githubusercontent.com/w8y56f/multi-sound-changer/appcast/appcast.xml";

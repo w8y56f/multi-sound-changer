@@ -196,6 +196,15 @@ enum CoreAudioDevices {
                 try AudioProperty.write(level, to: device.id, control.property)
                 written.append(control)
             }
+            // Some USB outputs still play at their minimum gain. Set the level before unmuting.
+            if target == 0 || loudest == 0 {
+                let mute = AudioProperty.address(kAudioDevicePropertyMute, scope: kAudioObjectPropertyScopeOutput)
+                let desired: UInt32 = target == 0 ? 1 : 0
+                if AudioProperty.canWrite(device.id, mute),
+                   AudioProperty.read(device.id, mute, initial: UInt32(0)) != desired {
+                    try AudioProperty.write(desired, to: device.id, mute)
+                }
+            }
         } catch {
             // A channel write can fail mid-change, for instance when a USB device is unplugged.
             if uid(of: device.id) == device.uid {

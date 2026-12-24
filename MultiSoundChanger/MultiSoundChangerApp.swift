@@ -8,11 +8,24 @@ struct MultiSoundChangerApp: App {
     var body: some Scene {
         MenuBarExtra {
             AudioPanel()
+                .background(MenuPanelLevel())
         } label: {
             MenuBarIconLabel()
         }
         .menuBarExtraStyle(.window)
     }
+}
+
+private struct MenuPanelLevel: NSViewRepresentable {
+    final class LevelView: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            window?.level = .statusBar
+        }
+    }
+
+    func makeNSView(context: Context) -> LevelView { LevelView() }
+    func updateNSView(_ view: LevelView, context: Context) {}
 }
 
 @MainActor
